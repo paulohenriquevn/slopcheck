@@ -1,0 +1,66 @@
+id: bool-literal-comparison
+language: go
+severity: warning
+message: Comparison with a boolean literal repeats what the value already says
+rule:
+  any:
+    - pattern: { context: "func f() { _ = $X == true }", selector: binary_expression }
+    - pattern: { context: "func f() { _ = $X == false }", selector: binary_expression }
+    - pattern: { context: "func f() { _ = $X != true }", selector: binary_expression }
+    - pattern: { context: "func f() { _ = $X != false }", selector: binary_expression }
+---
+id: if-else-returns-bool
+language: go
+severity: warning
+message: Branches that return true and false can return the condition
+rule:
+  any:
+    - pattern: { context: "func f() bool { if $C { return true } else { return false } }", selector: if_statement }
+    - pattern: { context: "func f() bool { if $C { return false } else { return true } }", selector: if_statement }
+---
+id: empty-error-branch
+language: go
+severity: warning
+message: Error checked and then ignored
+note: Return the error, handle it, or log it with context.
+rule:
+  kind: if_statement
+  all:
+    - has:
+        field: condition
+        pattern: { context: "func f() { _ = $E != nil }", selector: binary_expression }
+    - has:
+        field: consequence
+        kind: block
+        regex: '^\{\s*\}'
+    - not:
+        has:
+          field: alternative
+          regex: '.'
+---
+id: redundant-nil-len-check
+language: go
+severity: warning
+message: Nil check before len is redundant; len of a nil slice or map is zero
+rule:
+  any:
+    - pattern: { context: "func f() { _ = $X != nil && len($X) > 0 }", selector: binary_expression }
+    - pattern: { context: "func f() { _ = $X != nil && len($X) != 0 }", selector: binary_expression }
+    - pattern: { context: "func f() { _ = $X == nil || len($X) == 0 }", selector: binary_expression }
+---
+id: discarded-result
+language: go
+severity: info
+message: Call result discarded with the blank identifier
+note: When the discarded value is an error, the failure goes unnoticed.
+rule:
+  pattern: { context: "func f() { _ = $CALL($$$ARGS) }", selector: assignment_statement }
+---
+id: section-banner-comment
+language: go
+severity: info
+message: Banner comment used to divide a file into sections
+note: A file that needs banners to be navigated usually wants to be split.
+rule:
+  kind: comment
+  regex: '^//\s*[=\-#*~]{8,}'

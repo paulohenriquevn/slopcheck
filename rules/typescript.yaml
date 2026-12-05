@@ -1,0 +1,13 @@
+id: any-cast
+language: typescript
+severity: warning
+message: Cast to any turns off type checking for the value
+rule:
+  pattern: $X as any
+---
+id: double-cast-through-unknown
+language: typescript
+severity: warning
+message: Cast through unknown forces a type the compiler rejected
+rule:
+  pattern: $X as unknown as $T
