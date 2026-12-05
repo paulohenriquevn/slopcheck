@@ -6,7 +6,7 @@ TypeScript, Go and Rust, and lists the duplicated blocks, rule matches and compl
 each score.
 
 The counting follows [scb-check](https://github.com/gabeorlanski/scb-check), the tool by Gabriel
-Orlanski that produces the scores on the SlopCodeBench leaderboard. slopcheck is a single Rust
+Orlanski that the SlopCodeBench pipeline runs to compute both scores. slopcheck is a single Rust
 binary that brings that model to Go and adds a rule catalog for each language it supports.
 
 ## How close the numbers are to scb-check
@@ -20,7 +20,7 @@ I ran both tools on nine source trees on 2026-12-05, against scb-check 0.2.0, wi
 | slop-code-bench at `de70a47`, `src` | Python | 206 | 40,267 | equal |
 | ast-grep-core 0.51.3, `src` | Rust | 21 | 4,451 | equal |
 | ignore 0.4.35 | Rust | 13 | 6,035 | equal |
-| five private codebases | TypeScript and JavaScript | 770 | 66,154 | equal |
+| five private codebases | TypeScript | 770 | 66,154 | equal |
 
 "Equal" covers files scanned, syntax nodes, source lines, clone lines, function count, the number
 of functions above each complexity threshold, the four mass totals and both erosion scores. The
@@ -38,8 +38,10 @@ What this comparison leaves out:
   definitions count as functions. On the slop-code-bench tree both versions report an erosion of
   0.508751. On the parity fixture in this repository, 0.1.3 counts 24 functions where 0.2.0 and
   slopcheck count 21.
-- Go and TSX are outside what scb-check supports. Their expected values in `tests/go.rs` were
-  worked out by hand.
+- JavaScript was compared only on the fixture in this repository. The real trees are Python, Rust
+  and TypeScript, and their `.tsx` files were left out because scb-check does not read them.
+- Go and TSX are outside what scb-check supports. The expected values in `tests/go.rs` were worked
+  out by hand.
 
 ## Install
 
@@ -105,8 +107,9 @@ the threshold, and 1 means all the mass sits in functions that are.
 
 Cognitive erosion is the same share, computed with cognitive complexity.
 
-A duplicated block is a function, branch or loop with at least 3 source lines whose syntax tree
-equals another one after identifiers are replaced by placeholders and literals by their category.
+A duplicated block is a function or a compound statement (an `if`, a loop, a `try`, a `match`)
+with at least 3 source lines whose syntax tree equals another one after identifiers are replaced by
+placeholders and literals by their category.
 Two functions that differ only in names and constants are duplicates.
 
 ## Rule catalog
@@ -156,14 +159,15 @@ These keep the numbers comparable, and some of them will surprise you:
 
 ## Limits
 
-- The catalog has 17 rules. scb-check ships 197 for Python alone, so slopcheck flags fewer Python
-  patterns today.
+- The catalog has 17 rules. scb-check 0.2.0 ships 197 ast-grep rules for Python, so slopcheck
+  flags fewer Python patterns today.
 - A finding cannot be silenced from a comment in the source, and there is no configuration file.
   `--exclude` and `--no-rules` are the only controls.
 - Rules see one file at a time. Unused functions, single-use helpers and other cross-file patterns
   are out of reach.
-- The scores are structural proxies. The SlopCodeBench authors themselves call "slop" ill-defined,
-  and a low score does not make code good.
+- The scores are structural proxies. Gabriel Orlanski's
+  [post about the benchmark](https://gabeorlanski.github.io/posts/slop-code-bench) calls "slop"
+  ill-defined, and a low score does not make code good.
 - I have not measured the false-positive rate of any rule on real code.
 
 ## Development
@@ -187,7 +191,7 @@ The scores, the mass formula and the counting model are the work of Gabriel Orla
 SlopCodeBench authors ([paper](https://arxiv.org/abs/2603.24755)). I learned the model by reading
 scb-check, and no code or rule was copied from it. Rule matching is done by
 [ast-grep](https://github.com/ast-grep/ast-grep) and parsing by
-[tree-sitter](https://tree-sitter.github.io/).
+[tree-sitter](https://tree-sitter.github.io/tree-sitter/).
 
 ## License
 
