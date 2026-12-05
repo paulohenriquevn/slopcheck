@@ -191,4 +191,4 @@ scb-check, and no code or rule was copied from it. Rule matching is done by
 
 ## License
 
-Apache-2.0. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
