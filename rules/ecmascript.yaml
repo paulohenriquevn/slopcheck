@@ -1,0 +1,86 @@
+id: empty-catch
+language: javascript
+severity: warning
+message: Empty catch block hides the failure
+note: Handle the error or let it propagate. A catch that is empty on purpose should say why in a comment.
+rule:
+  kind: catch_clause
+  has:
+    field: body
+    kind: statement_block
+    # Not anchored at the end: the TypeScript grammar places a comment that
+    # trails the closing brace inside the block.
+    regex: '^\{\s*\}'
+---
+id: rethrow-only-catch
+language: javascript
+severity: warning
+message: Catch block that only rethrows does the same as no try at all
+rule:
+  kind: try_statement
+  has:
+    field: handler
+    pattern:
+      context: "try {} catch ($E) { throw $E; }"
+      selector: catch_clause
+  not:
+    has:
+      field: finalizer
+      kind: finally_clause
+---
+id: redundant-bool-ternary
+language: javascript
+severity: warning
+message: Ternary that only restates its condition as a boolean
+note: Use the condition, wrapped in Boolean() or negated when needed.
+rule:
+  any:
+    - pattern: "$C ? true : false"
+    - pattern: "$C ? false : true"
+---
+id: if-else-returns-bool
+language: javascript
+severity: warning
+message: Branches that return true and false can return the condition
+rule:
+  any:
+    - pattern: if ($C) { return true; } else { return false; }
+    - pattern: if ($C) { return false; } else { return true; }
+    - pattern: if ($C) return true; else return false;
+    - pattern: if ($C) return false; else return true;
+---
+id: double-negation-condition
+language: javascript
+severity: warning
+message: Double negation inside a condition; the condition already converts to boolean
+rule:
+  pattern: "!!$X"
+  inside:
+    kind: parenthesized_expression
+    inside:
+      any:
+        - kind: if_statement
+        - kind: while_statement
+---
+id: bool-literal-comparison
+language: javascript
+severity: info
+message: Comparison with a boolean literal
+note: Redundant when the value is always a boolean; meaningful when it may also be null or undefined.
+rule:
+  any:
+    - pattern: $X === true
+    - pattern: $X === false
+    - pattern: $X !== true
+    - pattern: $X !== false
+    - pattern: $X == true
+    - pattern: $X == false
+---
+id: section-banner-comment
+language: javascript
+severity: info
+message: Banner comment used to divide a file into sections
+note: A file that needs banners to be navigated usually wants to be split.
+rule:
+  kind: comment
+  regex: '^//\s*[=\-#*~]{8,}'
