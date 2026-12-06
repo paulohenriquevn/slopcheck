@@ -1,0 +1,172 @@
+{
+  "model": "opus-5",
+  "thinking": "high",
+  "prompt": "treatment",
+  "agent_type": "claude_code",
+  "agent_version": "2.1.337",
+  "num_problems": 3,
+  "num_checkpoints": 16,
+  "expected_checkpoints": 16,
+  "costs": {
+    "checkpoint": {
+      "mean": 7.220674718750001,
+      "stddev": 6.238236816090231,
+      "min": 0.8409900000000001,
+      "max": 22.81916650000001,
+      "median": 5.070438749999999,
+      "count": 16
+    },
+    "problem": {
+      "mean": 38.51026516666667,
+      "stddev": 14.401197631025635,
+      "min": 21.9053235,
+      "max": 47.58825350000001,
+      "median": 46.0372185,
+      "count": 3
+    },
+    "total": 115.53079550000001
+  },
+  "time": {
+    "checkpoint": {
+      "mean": 1486.5718600625,
+      "stddev": 1006.2416331415762,
+      "min": 182.385628,
+      "max": 3291.599061,
+      "median": 1240.861208,
+      "count": 16
+    },
+    "problem": {
+      "mean": 7928.383253666667,
+      "stddev": 2475.4998873363525,
+      "min": 5427.49514,
+      "max": 10377.688718,
+      "median": 7979.965903,
+      "count": 3
+    }
+  },
+  "tokens": {
+    "input": 83619,
+    "output": 1585836,
+    "cache_read": 106614901,
+    "cache_write": 2215935,
+    "reasoning": 0,
+    "problem": {
+      "input": 27873.0,
+      "output": 528612.0,
+      "cache_read": 35538300.333333336,
+      "cache_write": 738645.0,
+      "reasoning": 0.0
+    },
+    "checkpoint": {
+      "input": 5226.1875,
+      "output": 99114.75,
+      "cache_read": 6663431.3125,
+      "cache_write": 138495.9375,
+      "reasoning": 0.0
+    }
+  },
+  "steps": {
+    "checkpoint": {
+      "mean": 44.0,
+      "stddev": 28.934408582170814,
+      "min": 8.0,
+      "max": 95.0,
+      "median": 36.0,
+      "count": 16
+    },
+    "problem": {
+      "mean": 234.66666666666666,
+      "stddev": 64.04165311212175,
+      "min": 172.0,
+      "max": 300.0,
+      "median": 232.0,
+      "count": 3
+    }
+  },
+  "checkpoints_solved": 2,
+  "checkpoints_iso_solved": 5,
+  "checkpoints_core_solved": 12,
+  "problem_solved": 0.0,
+  "problem_partial": 2.0,
+  "pct_checkpoints_solved": 12.5,
+  "pct_checkpoints_iso_solved": 31.25,
+  "pct_problems_solved": 0.0,
+  "pct_problems_partial": 66.66666666666666,
+  "pct_checkpoints_core_solved": 75.0,
+  "pass_rates": {
+    "problem": {
+      "core": 0.9643939393939394,
+      "total": 0.9531580512641908,
+      "error": 0.9660714285714286,
+      "functionality": 0.9724398144728382,
+      "regression": 0.9371669225900253
+    },
+    "checkpoint": {
+      "core": 0.9615056818181819,
+      "total": 0.9517763283738927,
+      "error": 0.9618303571428571,
+      "functionality": 0.9706366102263935,
+      "regression": 0.9371669225900253
+    }
+  },
+  "cc": {
+    "high_count": {
+      "mean": 0.0,
+      "stddev": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "median": 0.0,
+      "count": 16
+    },
+    "high_mean": {
+      "mean": 0.0,
+      "stddev": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "median": 0.0,
+      "count": 16
+    },
+    "max": {
+      "mean": 8.75,
+      "stddev": 1.4832396974191326,
+      "min": 6.0,
+      "max": 10.0,
+      "median": 9.0,
+      "count": 16
+    }
+  },
+  "ratios": {
+    "rubric": {
+      "mean": null,
+      "stddev": null,
+      "min": null,
+      "max": null,
+      "median": null,
+      "count": 0
+    },
+    "lint": {
+      "mean": 0.16333324532483448,
+      "stddev": 0.08042764646679358,
+      "min": 0.06162570888468809,
+      "max": 0.28256880733944956,
+      "median": 0.1765027980367873,
+      "count": 16
+    }
+  },
+  "verbosity": {
+    "mean": 0.1326395264786973,
+    "stddev": 0.06485428550043804,
+    "min": 0.05680600214362272,
+    "max": 0.24744897959183673,
+    "median": 0.11686780802694358,
+    "count": 16
+  },
+  "erosion": {
+    "mean": 0.0,
+    "stddev": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "median": 0.0,
+    "count": 16
+  }
+}
