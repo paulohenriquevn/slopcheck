@@ -6,6 +6,8 @@ All notable changes to slopcheck are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-06
+
 ### Added
 
 - `slopcheck check` reports verbosity, erosion and cognitive erosion for Python, JavaScript, TypeScript, TSX, Go and Rust (#1)
