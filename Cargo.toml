@@ -8,7 +8,7 @@ repository = "https://github.com/paulohenriquevn/slopcheck"
 readme = "README.md"
 keywords = ["static-analysis", "code-quality", "linter", "tree-sitter", "ai"]
 categories = ["command-line-utilities", "development-tools"]
-exclude = ["tests/fixtures/", "scripts/", ".github/"]
+exclude = ["tests/fixtures/", "scripts/", ".github/", "assets/"]
 
 [dependencies]
 ast-grep-config = "=0.51.3"

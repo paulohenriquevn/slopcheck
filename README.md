@@ -1,5 +1,7 @@
 # slopcheck
 
+![slopcheck: how much AI slop is in your code?](assets/banner.png)
+
 slopcheck measures AI slop in source code without running it. It reports the two scores that
 [SlopCodeBench](https://www.scbench.ai/) uses, verbosity and erosion, for Python, JavaScript,
 TypeScript, Go and Rust, and lists the duplicated blocks, rule matches and complex functions behind
