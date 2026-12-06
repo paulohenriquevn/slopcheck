@@ -1,0 +1,56 @@
+id: bool-literal-comparison
+language: rust
+severity: warning
+message: Comparison with a boolean literal repeats what the value already says
+rule:
+  any:
+    - pattern: { context: "fn f() { $X == true; }", selector: binary_expression }
+    - pattern: { context: "fn f() { $X == false; }", selector: binary_expression }
+    - pattern: { context: "fn f() { $X != true; }", selector: binary_expression }
+    - pattern: { context: "fn f() { $X != false; }", selector: binary_expression }
+---
+id: if-else-returns-bool
+language: rust
+severity: warning
+message: Branches that evaluate to true and false can be the condition itself
+rule:
+  any:
+    - pattern: { context: "fn f() -> bool { if $C { true } else { false } }", selector: if_expression }
+    - pattern: { context: "fn f() -> bool { if $C { false } else { true } }", selector: if_expression }
+    - pattern: { context: "fn f() -> bool { if $C { return true; } else { return false; } }", selector: if_expression }
+    - pattern: { context: "fn f() -> bool { if $C { return false; } else { return true; } }", selector: if_expression }
+---
+id: match-on-bool
+language: rust
+severity: warning
+message: Match on a boolean is an if/else written the long way
+rule:
+  any:
+    - pattern: { context: "fn f() { match $X { true => $A, false => $B } }", selector: match_expression }
+    - pattern: { context: "fn f() { match $X { false => $A, true => $B } }", selector: match_expression }
+---
+id: empty-error-branch
+language: rust
+severity: warning
+message: Error matched and then ignored
+note: Propagate the error with `?`, handle it, or log it with context.
+rule:
+  any:
+    - pattern: { context: "fn f() { if let Err($E) = $X {} }", selector: if_expression }
+---
+id: discarded-result
+language: rust
+severity: info
+message: Value discarded with `let _`
+note: When the discarded value is a Result, the failure goes unnoticed.
+rule:
+  pattern: { context: "fn f() { let _ = $X; }", selector: let_declaration }
+---
+id: section-banner-comment
+language: rust
+severity: info
+message: Banner comment used to divide a file into sections
+note: A file that needs banners to be navigated usually wants to be split.
+rule:
+  kind: line_comment
+  regex: '^//\s*[=\-#*~]{8,}'

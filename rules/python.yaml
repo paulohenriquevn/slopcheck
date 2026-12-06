@@ -1,0 +1,102 @@
+id: swallowed-exception
+language: python
+severity: warning
+message: Exception handler that does nothing hides the failure
+note: Handle the error, let it propagate, or use contextlib.suppress with the exact exception type.
+rule:
+  kind: except_clause
+  has:
+    kind: block
+    all:
+      - has: { kind: pass_statement }
+      - not:
+          has:
+            not:
+              any:
+                - kind: pass_statement
+                - kind: comment
+---
+id: bool-literal-comparison
+language: python
+severity: warning
+message: Comparison with a boolean literal repeats what the value already says
+note: Use the value itself, or `not value`.
+rule:
+  any:
+    - pattern: $X == True
+    - pattern: $X == False
+    - pattern: $X != True
+    - pattern: $X != False
+---
+id: redundant-bool-ternary
+language: python
+severity: warning
+message: Conditional expression that only restates its condition as a boolean
+note: Use the condition, wrapped in bool() or negated when needed.
+rule:
+  any:
+    - pattern: True if $C else False
+    - pattern: False if $C else True
+---
+id: if-else-returns-bool
+language: python
+severity: warning
+message: Branches that return True and False can return the condition
+rule:
+  kind: if_statement
+  all:
+    - has:
+        field: consequence
+        pattern:
+          context: "if x:\n    return True"
+          selector: block
+    - has:
+        field: alternative
+        kind: else_clause
+        has:
+          field: body
+          pattern:
+            context: "if x:\n    return False"
+            selector: block
+---
+id: range-len-loop
+language: python
+severity: warning
+message: Loop over range(len(...)) indexes a sequence that can be iterated directly
+note: Iterate the sequence, or use enumerate() when the index is needed.
+rule:
+  kind: for_statement
+  has:
+    field: right
+    pattern: range(len($SEQUENCE))
+---
+id: dict-get-none-default
+language: python
+severity: warning
+message: dict.get already returns None when the key is missing
+rule:
+  pattern: $MAPPING.get($KEY, None)
+---
+id: len-truthiness
+language: python
+severity: warning
+message: Length compared with zero in a condition; the collection is already truthy or falsy
+rule:
+  any:
+    - pattern: len($X) > 0
+    - pattern: len($X) != 0
+    - pattern: len($X) == 0
+  inside:
+    any:
+      - kind: if_statement
+      - kind: while_statement
+      - kind: elif_clause
+---
+id: section-banner-comment
+language: python
+severity: info
+message: Banner comment used to divide a file into sections
+note: A file that needs banners to be navigated usually wants to be split.
+rule:
+  kind: comment
+  regex: '^#\s*[=\-#*~]{8,}'

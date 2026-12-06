@@ -1,0 +1,19 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    target-branch: workspace
+  - package-ecosystem: cargo
+    directory: /
+    schedule:
+      interval: weekly
+    target-branch: workspace
+    # The grammar versions are pinned to the ones scb-check uses; a bump
+    # changes the syntax trees and must be checked against the parity oracle.
+    ignore:
+      - dependency-name: "tree-sitter-python"
+      - dependency-name: "tree-sitter-javascript"
+      - dependency-name: "tree-sitter-typescript"
+      - dependency-name: "tree-sitter-rust"
