@@ -45,6 +45,38 @@ What this comparison leaves out:
 - Go and TSX are outside what scb-check supports. The expected values in `tests/go.rs` were worked
   out by hand.
 
+## What it changes when an agent uses it
+
+I ran a pilot on SlopCodeBench on 2026-12-06: the same agent (Claude Code 2.1.337, `opus-5`) solved
+three problems, 16 checkpoints, with and without one extra paragraph in the prompt telling it to run
+`slopcheck check` and fix the findings before finishing each checkpoint. Each arm ran twice, 64
+sessions in total. The benchmark's harness ran the sessions and scb-check 0.1.3 scored them;
+slopcheck was not the judge.
+
+| Measure | Without slopcheck (rep 1, rep 2) | With slopcheck (rep 1, rep 2) |
+|---|---|---|
+| Erosion, per checkpoint | 0.076 to 0.851 over 30 checkpoints | 0.000 in all 32 checkpoints |
+| Verbosity, mean per run | 0.331, 0.220 | 0.107, 0.133 |
+| Tests passed, of 1,473 | 1,386, 1,372 | 1,359, 1,370 |
+| Cost at the CLI's price table | US$ 95.68, US$ 126.00 | US$ 134.11, US$ 115.53 |
+
+Erosion fell by more than the spread between repetitions in the three problems, and verbosity in two
+of them. No problem shows a difference in pass rate clearly larger than that spread.
+
+What the pilot does not show:
+
+- The agent optimized the metric the judge measures. It reached zero erosion by leaving no function
+  above cyclomatic complexity 10, the threshold both tools count. Nobody read the code, so the pilot
+  says nothing about whether it is easier to maintain.
+- The agent with slopcheck passed fewer tests in both repetitions, 14.5 of 1,473 on average. That is
+  the size of the spread between the two runs without it (14 tests), and four runs can't tell a
+  drop of 1 percentage point from noise.
+- Three problems of 36, picked by hand, two repetitions per arm, no significance test.
+- scb-check crashed on two checkpoints of one run without slopcheck, so those two have no score.
+
+The design written before the runs, the full report and the result files are in
+[`evals/scbench-pilot`](evals/scbench-pilot/REPORT.md).
+
 ## Install
 
 ```bash

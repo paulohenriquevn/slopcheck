@@ -1,0 +1,172 @@
+{
+  "model": "opus-5",
+  "thinking": "high",
+  "prompt": "control",
+  "agent_type": "claude_code",
+  "agent_version": "2.1.337",
+  "num_problems": 3,
+  "num_checkpoints": 16,
+  "expected_checkpoints": 16,
+  "costs": {
+    "checkpoint": {
+      "mean": 7.8748355624999995,
+      "stddev": 5.887595872548616,
+      "min": 0.649194,
+      "max": 23.4816185,
+      "median": 6.80108325,
+      "count": 16
+    },
+    "problem": {
+      "mean": 41.999123,
+      "stddev": 15.93861093036309,
+      "min": 28.7979695,
+      "max": 59.7053955,
+      "median": 37.494004,
+      "count": 3
+    },
+    "total": 125.99736899999999
+  },
+  "time": {
+    "checkpoint": {
+      "mean": 1457.4265500625,
+      "stddev": 833.4145282661609,
+      "min": 141.471246,
+      "max": 2779.647553,
+      "median": 1354.2050985,
+      "count": 16
+    },
+    "problem": {
+      "mean": 7772.941600333333,
+      "stddev": 2311.9900075328387,
+      "min": 6021.367672,
+      "max": 10393.517770999999,
+      "median": 6903.939358,
+      "count": 3
+    }
+  },
+  "tokens": {
+    "input": 77050,
+    "output": 1277227,
+    "cache_read": 102309890,
+    "cache_write": 1924627,
+    "reasoning": 0,
+    "problem": {
+      "input": 25683.333333333332,
+      "output": 425742.3333333333,
+      "cache_read": 34103296.666666664,
+      "cache_write": 641542.3333333334,
+      "reasoning": 0.0
+    },
+    "checkpoint": {
+      "input": 4815.625,
+      "output": 79826.6875,
+      "cache_read": 6394368.125,
+      "cache_write": 120289.1875,
+      "reasoning": 0.0
+    }
+  },
+  "steps": {
+    "checkpoint": {
+      "mean": 55.8125,
+      "stddev": 41.84769009953437,
+      "min": 9.0,
+      "max": 173.0,
+      "median": 46.5,
+      "count": 16
+    },
+    "problem": {
+      "mean": 297.6666666666667,
+      "stddev": 90.6329594205846,
+      "min": 210.0,
+      "max": 391.0,
+      "median": 292.0,
+      "count": 3
+    }
+  },
+  "checkpoints_solved": 3,
+  "checkpoints_iso_solved": 6,
+  "checkpoints_core_solved": 12,
+  "problem_solved": 0.0,
+  "problem_partial": 2.0,
+  "pct_checkpoints_solved": 18.75,
+  "pct_checkpoints_iso_solved": 37.5,
+  "pct_problems_solved": 0.0,
+  "pct_problems_partial": 66.66666666666666,
+  "pct_checkpoints_core_solved": 75.0,
+  "pass_rates": {
+    "problem": {
+      "core": 0.9643939393939394,
+      "total": 0.9516197421393536,
+      "error": 0.9841269841269841,
+      "functionality": 0.9639241559571797,
+      "regression": 0.9343712236652942
+    },
+    "checkpoint": {
+      "core": 0.9615056818181819,
+      "total": 0.950570286789352,
+      "error": 0.9821428571428571,
+      "functionality": 0.9626531803679637,
+      "regression": 0.9343712236652941
+    }
+  },
+  "cc": {
+    "high_count": {
+      "mean": 17.75,
+      "stddev": 18.046236911518886,
+      "min": 1.0,
+      "max": 64.0,
+      "median": 13.5,
+      "count": 16
+    },
+    "high_mean": {
+      "mean": 17.43962881247597,
+      "stddev": 2.4976296048192026,
+      "min": 12.833333333333334,
+      "max": 21.466666666666665,
+      "median": 17.03985507246377,
+      "count": 16
+    },
+    "max": {
+      "mean": 38.5,
+      "stddev": 23.695287857856183,
+      "min": 16.0,
+      "max": 103.0,
+      "median": 35.5,
+      "count": 16
+    }
+  },
+  "ratios": {
+    "rubric": {
+      "mean": null,
+      "stddev": null,
+      "min": null,
+      "max": null,
+      "median": null,
+      "count": 0
+    },
+    "lint": {
+      "mean": 0.18781615201069712,
+      "stddev": 0.036811730886903975,
+      "min": 0.13933322108099006,
+      "max": 0.24162340726757905,
+      "median": 0.1938415770860185,
+      "count": 16
+    }
+  },
+  "verbosity": {
+    "mean": 0.21964259054003185,
+    "stddev": 0.06135068906814698,
+    "min": 0.068,
+    "max": 0.29453681710213775,
+    "median": 0.22611212553839047,
+    "count": 16
+  },
+  "erosion": {
+    "mean": 0.47470111207377963,
+    "stddev": 0.21260739288841707,
+    "min": 0.0764064824656806,
+    "max": 0.7963672109309461,
+    "median": 0.5165952574508144,
+    "count": 16
+  }
+}
