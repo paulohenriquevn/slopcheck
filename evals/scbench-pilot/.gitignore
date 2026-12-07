@@ -1,0 +1,5 @@
+# The harness writes about 190 MB per pilot. Only the files the report cites are versioned;
+# snapshots travel as one archive per run.
+raw/*/*/
+!raw/*/snapshots.tar.gz
+raw/*/run_agent.log
